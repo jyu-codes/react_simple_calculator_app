@@ -48,3 +48,6 @@ cd react_simple_calculator_app
 npm install
 npm start
 ```
+
+## 📊 Result Display
+<img width="854" height="298" alt="image" src="https://github.com/user-attachments/assets/c9699f8f-9aaf-4e06-b768-9544f176d575" />
