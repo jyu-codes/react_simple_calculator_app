@@ -3,76 +3,84 @@ import { useRef, useState } from "react";
 
 function App() {
   const [result, setResult] = useState(0);
-  const [error, setError] = useState("");
   const inputRef = useRef(null);
+  const resultRef = useRef(null);
 
   const getValue = () => {
-    const val = parseFloat(inputRef.current.value);
-    return isNaN(val) ? 0 : val;
+    return Number(inputRef.current.value);
   };
 
   const clearInput = () => {
     inputRef.current.value = "";
   };
 
-  const operate = (callback) => {
-    const value = getValue();
-
-    const errorMessage = callback(value);
-    if (errorMessage) {
-      setError(errorMessage);
-      return;
-    }
-
-    setError("");
+  const add = (e) => {
+    e.preventDefault();
+    const inputVal = getValue();
+    setResult((prev) => prev + inputVal);
     clearInput();
   };
 
-  const add = () =>
-    operate((value) => setResult((prev) => prev + value));
+  const subtract = (e) => {
+    e.preventDefault();
+    const inputVal = getValue();
+    setResult((prev) => prev - inputVal);
+    clearInput();
+  };
 
-  const subtract = () =>
-    operate((value) => setResult((prev) => prev - value));
+  const multiply = (e) => {
+    e.preventDefault();
+    const inputVal = getValue();
+    setResult((prev) => prev * inputVal);
+    clearInput();
+  };
 
-  const multiply = () =>
-    operate((value) => setResult((prev) => prev * value));
+  const divide = (e) => {
+    e.preventDefault();
+    const inputVal = getValue();
+    if (inputVal === 0) {
+      alert("Cannot divide by zero!");
+      return;
+    }
+    setResult((prev) => prev / inputVal);
+    clearInput();
+  };
 
-  const divide = () =>
-    operate((value) => {
-      if (value === 0) return "Error: Cannot divide by zero";
-      setResult((prev) => prev / value);
-    });
+  const resetInput = (e) => {
+    e.preventDefault();
+    clearInput();
+  };
 
-  const resetInput = () => clearInput();
-
-  const resetResult = () => {
+  const resetResult = (e) => {
+    e.preventDefault();
     setResult(0);
-    setError("");
   };
 
   return (
-    <div className="App">
-      <h1>Simplest Working Calculator</h1>
+        <div className="App">
+            <div>
+                <h1>Simplest Working Calculator</h1>
+            </div>
+            <form>
+                <p ref={resultRef}>{result}</p>
+                <input
+                    pattern="[0-9]"
+                    ref={inputRef}
+                    type="number"
+                    placeholder="Type a number"
+                />
+                <div className="buttons">
+                <button onClick={add}>add</button>
+                <button onClick={subtract}>subtract</button>
+                <button onClick={multiply}>multiply</button>
+                <button onClick={divide}>divide</button>
 
-      <h2>Result: {result}</h2>
-
-      <input ref={inputRef} type="number" placeholder="Enter a number" />
-
-      {error && (
-        <p style={{ color: "red", fontWeight: "bold" }}>{error}</p>
-      )}
-
-      <div className="buttons">
-        <button onClick={add}>add</button>
-        <button onClick={subtract}>subtract</button>
-        <button onClick={multiply}>multiply</button>
-        <button onClick={divide}>divide</button>
-
-        <button onClick={resetInput}>reset input</button>
-        <button onClick={resetResult}>reset result</button>
-      </div>
-    </div>
-  );
+                <button onClick={resetInput}>reset input</button>
+                <button onClick={resetResult}>reset result</button>
+              </div>
+            </form>
+        </div>
+    );
 }
 
 export default App;
